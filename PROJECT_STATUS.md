@@ -1,20 +1,20 @@
 # SkillGuide AI — Project Status
 
 > **Last Updated:** 2026-11-29  
-> **Current Phase:** Phase 4 — Core Application + Public Interactive Pages (**Completed** — Ready for Phase 5 Adaptive Intelligence)  
+> **Current Phase:** Phase 5 — Adaptive Intelligence (**Completed** — Ready for Phase 6 Analytics)  
 > **Jira Project:** [SCRUM Project](https://pucit-team-hci-project.atlassian.net/jira/software/projects/SCRUM/summary)
 
 ---
 
 ## 1. Current Phase
 
-**Phase 4 — Core Application (Completed)**
+**Phase 5 — Adaptive Intelligence (Completed)**
 
-- Applied Neon PostgreSQL Alembic migration `0002_core_app_tables (head)` and seeded 6 assessment questions + 12 skill-differentiated contextual tutorials.
-- Implemented full **TaskFlow** workspace (Dashboard, Projects CRUD + progress bars, Tasks CRUD + inline status & assignment, Team Members, Notifications) persisted on Neon PostgreSQL.
-- Implemented **Module B (Initial Skill Assessment)**, **Module D (Behaviour Tracking)**, and **Module F (Contextual Tutorial Engine)** with live route-aware side panel controls (Next, Prev, Skip, Dismiss, Complete, Show Again, Manual Help).
-- Implemented full public website with responsive Navbar (Login / Sign Up), structured Footer, Home (interactive 3-tier preview), Features, How It Works, About, and database-backed Contact Us (`POST /api/v1/contact`).
-- Verified backend (`6/6` pytest passing, live Neon `/health` connected) and frontend (`tsc -b && vite build` clean, 0 errors).
+- Applied Neon PostgreSQL Alembic migration `0003_adaptive_intelligence (head)` (`ai_explanations`, `system_settings`).
+- Implemented **Module E (Dynamic Deterministic Skill Engine)** with configurable weights (`35/25/15/10/15`), minimum 5-sample guardrail, 3-point hysteresis buffer, `skill_history` logging, automatic notifications, and dashboard signal transparency.
+- Implemented **Module G (Modular AI Explanation Generator)** supporting Groq (verified live), Google Gemini, and Ollama with strict Pydantic JSON validation and automatic deterministic fallback (`POST /api/v1/ai/explain`).
+- Upgraded the contextual side panel with **"Ask SkillGuide"**, **"Explain Page"**, provider badges, and dismissible skill-level transition banners.
+- Verified backend (`8/8` pytest passing) and frontend (`tsc -b && vite build` clean, 0 errors).
 
 ---
 

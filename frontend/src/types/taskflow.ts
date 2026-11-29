@@ -122,3 +122,21 @@ export interface TutorialItem {
   current_step: number;
   steps: TutorialStep[];
 }
+
+export interface AIExplanationPayload {
+  headline: string;
+  summary: string;
+  steps: string[];
+  pro_tip: string;
+  shortcut: string | null;
+}
+
+export interface AIExplainResponse {
+  id: string;
+  feature_key: string;
+  skill_level: string;
+  provider: string;
+  fallback_used: boolean;
+  latency_ms: number;
+  explanation: AIExplanationPayload;
+}

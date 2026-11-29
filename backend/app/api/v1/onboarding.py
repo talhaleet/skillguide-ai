@@ -17,6 +17,7 @@ from app.schemas.onboarding import (
     UserEventResponse,
 )
 from app.services.onboarding_service import OnboardingService
+from app.services.skill_engine import SkillEstimationEngine
 
 router = APIRouter(tags=["Onboarding & SkillGuide"])
 
@@ -51,6 +52,15 @@ def get_my_skill_profile(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> SkillProfileResponse:
+    return OnboardingService(db).get_skill_profile(current_user)
+
+
+@router.post("/skills/recalculate", response_model=SkillProfileResponse)
+def recalculate_my_skill_profile(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> SkillProfileResponse:
+    SkillEstimationEngine(db).recalculate_for_user(current_user)
     return OnboardingService(db).get_skill_profile(current_user)
 
 
