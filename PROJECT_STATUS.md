@@ -1,19 +1,20 @@
 # SkillGuide AI — Project Status
 
 > **Last Updated:** 2026-11-29  
-> **Current Phase:** Phase 3 — Foundation (**Completed** — Ready for Phase 4 Core Application)  
+> **Current Phase:** Phase 4 — Core Application + Public Interactive Pages (**Completed** — Ready for Phase 5 Adaptive Intelligence)  
 > **Jira Project:** [SCRUM Project](https://pucit-team-hci-project.atlassian.net/jira/software/projects/SCRUM/summary)
 
 ---
 
 ## 1. Current Phase
 
-**Phase 3 — Foundation (Completed)**
+**Phase 4 — Core Application (Completed)**
 
-- Clean Git history pushed to `origin/main` and `origin/develop` (`backend/.env` stripped from history and ignored).
-- Independent FastAPI backend (`backend/`) connected to live **Neon PostgreSQL 18.7** via SQLAlchemy 2.0 + `psycopg` + Alembic migrations.
-- Independent React + TypeScript + Vite + Tailwind CSS v4 frontend (`frontend/`) built cleanly (`tsc -b && vite build`).
-- Module A (Authentication: Register, Login, Logout, Refresh, Forgot/Reset Password, JWT Protected Routes, Profile & Privacy Controls) implemented end-to-end with passing backend `pytest` suite (`3/3`).
+- Applied Neon PostgreSQL Alembic migration `0002_core_app_tables (head)` and seeded 6 assessment questions + 12 skill-differentiated contextual tutorials.
+- Implemented full **TaskFlow** workspace (Dashboard, Projects CRUD + progress bars, Tasks CRUD + inline status & assignment, Team Members, Notifications) persisted on Neon PostgreSQL.
+- Implemented **Module B (Initial Skill Assessment)**, **Module D (Behaviour Tracking)**, and **Module F (Contextual Tutorial Engine)** with live route-aware side panel controls (Next, Prev, Skip, Dismiss, Complete, Show Again, Manual Help).
+- Implemented full public website with responsive Navbar (Login / Sign Up), structured Footer, Home (interactive 3-tier preview), Features, How It Works, About, and database-backed Contact Us (`POST /api/v1/contact`).
+- Verified backend (`6/6` pytest passing, live Neon `/health` connected) and frontend (`tsc -b && vite build` clean, 0 errors).
 
 ---
 
@@ -37,33 +38,40 @@
 ## 3. Pending Tasks
 
 ### Phase 2 Follow-Up (Human Research Execution)
+
 - [ ] Conduct actual interviews/surveys with 8–10 real participants and populate `docs/research/04_USER_RESEARCH_FINDINGS.md` and `docs/personas/EMPATHY_MAPS_AND_PERSONAS.md`.
 
 ### Phase 3 — Foundation
+
 - [ ] Scaffold independent React + TypeScript + Vite + Tailwind frontend.
 - [ ] Scaffold independent FastAPI + SQLAlchemy + Alembic backend connected to Neon PostgreSQL.
 - [ ] Implement Module A (Authentication, JWT, protected routes, profile, password reset).
 - [ ] Implement shared UI layout, design system tokens, and Axios API client.
 
 ### Phase 4 — Core Application
+
 - [ ] Implement TaskFlow workspace (dashboard, projects, tasks, team members, assignment, progress, notifications, settings).
 - [ ] Implement Module B (Initial Skill Assessment quiz & scoring).
 - [ ] Implement Module D (Behaviour Tracking with privacy notice).
 - [ ] Implement Module F (Contextual Tutorial Engine).
 
 ### Phase 5 — Adaptive Intelligence
+
 - [ ] Implement Module E (Dynamic Skill Estimation engine + `skill_history` + explainability).
 - [ ] Implement Module C (Adaptive Onboarding Assistant side panel).
 - [ ] Implement Module G (Optional AI Explanation Generator: Groq / Gemini / Ollama + deterministic fallback).
 
 ### Phase 6 — Analytics
+
 - [ ] Implement Module H (User Analytics Dashboard + Admin Analytics Dashboard + Feedback).
 
 ### Phase 7 — Testing & HCI Evaluation
+
 - [ ] Backend pytest suite, frontend component/integration tests, WCAG 2.2 AA accessibility checks.
 - [ ] Usability evaluation plan, SUS calculation templates, and post-evaluation fixes.
 
 ### Phase 8 & 9 — Deployment & Final Documentation
+
 - [ ] Deploy backend (Render — pending platform confirmation) and frontend (Vercel) with Neon PostgreSQL.
 - [ ] Complete user manual, design rationale, evaluation report, final report, presentation outline, and demo script.
 
@@ -71,21 +79,21 @@
 
 ## 4. Known Issues & Risks
 
-| Severity | Issue | Mitigation / Action Required |
-| :--- | :--- | :--- |
-| **CRITICAL** | `backend/.env` (containing real Neon PostgreSQL credentials, `SECRET_KEY`, `MAIL_PASSWORD`, `GROQ_API_KEY`) was committed in local commit `842a96b` because `backend/.gitignore` contained `.env/` (directory) instead of `.env` (file). | Remote `origin` is currently empty — **nothing has been pushed yet**. Do NOT push until local Git history is cleaned so `backend/.env` is never uploaded to GitHub. |
-| **Medium** | `gh` CLI and `psql` CLI are not installed locally; Atlassian/Jira plugin is not connected. | GitHub push works via standard `git`; DB migrations/queries will run via Python/Alembic/psycopg; Jira backlog is provided as an importable CSV until Jira credentials or plugin access are connected. |
-| **Low** | Local system clock shows `2026-11-29`. | Noted for commit timestamps; does not block development. |
+| Severity     | Issue                                                                                                                                                                                                                                    | Mitigation / Action Required                                                                                                                                                                          |
+| :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **CRITICAL** | `backend/.env` (containing real Neon PostgreSQL credentials, `SECRET_KEY`, `MAIL_PASSWORD`, `GROQ_API_KEY`) was committed in local commit `842a96b` because `backend/.gitignore` contained `.env/` (directory) instead of `.env` (file). | Remote `origin` is currently empty — **nothing has been pushed yet**. Do NOT push until local Git history is cleaned so `backend/.env` is never uploaded to GitHub.                                   |
+| **Medium**   | `gh` CLI and `psql` CLI are not installed locally; Atlassian/Jira plugin is not connected.                                                                                                                                               | GitHub push works via standard `git`; DB migrations/queries will run via Python/Alembic/psycopg; Jira backlog is provided as an importable CSV until Jira credentials or plugin access are connected. |
+| **Low**      | Local system clock shows `2026-11-29`.                                                                                                                                                                                                   | Noted for commit timestamps; does not block development.                                                                                                                                              |
 
 ---
 
 ## 5. Decisions
 
-| Date | Decision | Rationale |
-| :--- | :--- | :--- |
-| 2026-11-29 | Use TypeScript for the React + Vite frontend | Stronger type safety for TaskFlow models, Zod schemas, and adaptive assistant state. |
-| 2026-11-29 | Use existing Neon PostgreSQL `DATABASE_URL` in `backend/.env` | User explicitly requested using the Neon database already configured in `backend/.env`. |
-| 2026-11-29 | Hold GitHub push until user approves history cleanup | Prevents accidental secret exposure of `backend/.env` to GitHub. |
+| Date       | Decision                                                                                                                         | Rationale                                                                               |
+| :--------- | :------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
+| 2026-11-29 | Use TypeScript for the React + Vite frontend                                                                                     | Stronger type safety for TaskFlow models, Zod schemas, and adaptive assistant state.    |
+| 2026-11-29 | Use existing Neon PostgreSQL `DATABASE_URL` in `backend/.env`                                                                    | User explicitly requested using the Neon database already configured in `backend/.env`. |
+| 2026-11-29 | Hold GitHub push until user approves history cleanup                                                                             | Prevents accidental secret exposure of `backend/.env` to GitHub.                        |
 | 2026-11-29 | Use Groq as primary configured optional LLM provider (already in `.env`), with Gemini & Ollama adapters + deterministic fallback | Matches existing environment configuration while keeping core app 100% LLM-independent. |
 
 ---
@@ -101,8 +109,8 @@
 
 ## 7. Deployment Status
 
-| Component | Target Platform | Status | URL |
-| :--- | :--- | :--- | :--- |
-| Database | Neon PostgreSQL | Configured in local `backend/.env` (not yet migrated) | — |
-| Backend API | Render (pending confirmation) | Not deployed | — |
-| Frontend SPA | Vercel | Not deployed | — |
+| Component    | Target Platform               | Status                                                | URL |
+| :----------- | :---------------------------- | :---------------------------------------------------- | :-- |
+| Database     | Neon PostgreSQL               | Configured in local `backend/.env` (not yet migrated) | —   |
+| Backend API  | Render (pending confirmation) | Not deployed                                          | —   |
+| Frontend SPA | Vercel                        | Not deployed                                          | —   |

@@ -39,7 +39,7 @@ export function RegisterPage() {
     try {
       const auth = await authService.register(values);
       setSession(auth);
-      navigate("/dashboard", { replace: true });
+      navigate("/assessment", { replace: true });
     } catch (err) {
       setServerError(extractApiError(err, "Unable to create account."));
     }
