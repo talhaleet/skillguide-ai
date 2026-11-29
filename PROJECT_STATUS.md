@@ -1,19 +1,21 @@
 # SkillGuide AI — Project Status
 
 > **Last Updated:** 2026-11-29  
-> **Current Phase:** Phase 7 — Testing & HCI Evaluation (**Completed** — Ready for Phase 8 Deployment & Phase 9 Final Docs)  
+> **Current Phase:** Phases 1–9 Complete (`v0.1.0`) — Ready for Live Render/Vercel Publishing & Real Participant Research/Evaluation  
 > **Jira Project:** [SCRUM Project](https://pucit-team-hci-project.atlassian.net/jira/software/projects/SCRUM/summary)
 
 ---
 
 ## 1. Current Phase
 
-**Phase 7 — Testing & HCI Evaluation (Completed)**
+**All 9 SDLC Phases Implemented & Verified (`v0.1.0`)**
 
-- Added full end-to-end onboarding lifecycle test (`backend/tests/test_e2e_onboarding_flow.py`).
-- All **11/11** backend & E2E tests pass (`pytest -v`), and frontend builds cleanly (`tsc -b && vite build`, 0 errors).
-- Created WCAG 2.2 AA audit & automated testing report (`docs/testing/TEST_AND_ACCESSIBILITY_REPORT.md`).
-- Created 10–15 participant Usability Test Plan (`docs/evaluation/01_USABILITY_TEST_PLAN.md`) and zero-fabrication Usability Evaluation Results template (`docs/evaluation/02_USABILITY_EVALUATION_RESULTS.md`).
+- **Database:** Neon PostgreSQL 18.7 migrated live through `0004_feedback_table (head)` (18 tables, seeded with 6 assessment questions + 12 skill-tiered tutorials).
+- **Backend (`backend/`):** Independent FastAPI REST API (`38` routes) with **11/11** `pytest` unit, integration, RBAC, fallback, and E2E tests passing.
+- **Frontend (`frontend/`):** Independent React 19 + TypeScript + Vite + Tailwind CSS v4 SPA with public interactive website, JWT auth, TaskFlow workspace, adaptive assistant side panel, Recharts analytics, and SUS survey — strict `tsc -b && vite build` passes with 0 errors.
+- **Deployment Configs (`deployment/` + `frontend/vercel.json`):** Ready for Render (backend) and Vercel (frontend).
+- **HCI & Final Docs (`docs/`):** Complete research instruments, design specs, WCAG 2.2 AA audit, usability test plan, User Manual, Final Project Report, Presentation Outline, and 5-minute Demo Video Script.
+- **Remaining Human Actions:** Connect Render & Vercel accounts using `deployment/DEPLOYMENT_GUIDE.md` and populate `04_USER_RESEARCH_FINDINGS.md` & `02_USABILITY_EVALUATION_RESULTS.md` after running real participant sessions.
 
 ---
 
