@@ -1,5 +1,6 @@
 import { api } from "./api";
 import type {
+  AIExplainResponse,
   AssessmentQuestion,
   AssessmentResult,
   SkillProfile,
@@ -68,6 +69,24 @@ export const onboardingService = {
     }
   ): Promise<TutorialItem> {
     const { data } = await api.post<TutorialItem>(`/tutorials/${tutorialId}/progress`, payload);
+    return data;
+  },
+
+  async recalculateSkill(): Promise<SkillProfile> {
+    const { data } = await api.post<SkillProfile>("/skills/recalculate");
+    return data;
+  },
+
+  async explainContext(payload: {
+    feature_key: string;
+    page_path: string;
+    user_question?: string;
+  }): Promise<AIExplainResponse> {
+    const { data } = await api.post<AIExplainResponse>("/ai/explain", {
+      feature_key: payload.feature_key,
+      page_path: payload.page_path,
+      user_question: payload.user_question ?? "",
+    });
     return data;
   },
 };

@@ -35,6 +35,7 @@ from app.schemas.onboarding import (
     UserEventResponse,
 )
 from app.services.seed_service import ensure_seed_data
+from app.services.skill_engine import BEHAVIORAL_EVENT_TYPES, SkillEstimationEngine
 
 
 class OnboardingService:
@@ -287,6 +288,10 @@ class OnboardingService:
         self.db.add(event)
         self.db.commit()
         self.db.refresh(event)
+
+        if payload.event_type in BEHAVIORAL_EVENT_TYPES:
+            SkillEstimationEngine(self.db).recalculate_for_user(user)
+
         return UserEventResponse.model_validate(event)
 
     def get_contextual_tutorials(
@@ -395,6 +400,10 @@ class OnboardingService:
             )
 
         self.db.commit()
+
+        if user.profile.tracking_consent and payload.status in ("completed", "skipped"):
+            SkillEstimationEngine(self.db).recalculate_for_user(user)
+
         return TutorialWithProgressResponse(
             id=tutorial.id,
             slug=tutorial.slug,

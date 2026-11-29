@@ -121,6 +121,58 @@ export function DashboardPage() {
         </div>
       </section>
 
+      {/* Transparent Skill Estimation Signals */}
+      {skill && (
+        <section className="rounded-lg border border-slate-200 bg-white p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h2 className="text-sm font-semibold text-slate-900">
+                Explainable Skill Signals ({Math.round(skill.composite_score)}/100)
+              </h2>
+              <p className="text-xs text-slate-500">
+                {skill.sample_count < 5
+                  ? `${skill.sample_count} of 5 tracked interactions collected before dynamic tier refinement activates.`
+                  : `Dynamic estimation active across ${skill.sample_count} tracked interactions.`}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={async () => {
+                const updated = await onboardingService.recalculateSkill();
+                setSkill(updated);
+              }}
+              className="rounded-md border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+            >
+              Recalculate
+            </button>
+          </div>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-5">
+            {[
+              { label: "Assessment (35%)", value: skill.assessment_score },
+              { label: "Completion (25%)", value: skill.completion_score },
+              { label: "Low Errors (15%)", value: skill.error_score },
+              { label: "Efficiency (15%)", value: skill.time_score },
+              { label: "Independence (10%)", value: skill.help_score },
+            ].map((sig) => (
+              <div key={sig.label} className="rounded-md border border-slate-100 bg-slate-50 p-3">
+                <p className="text-[11px] font-medium text-slate-500">{sig.label}</p>
+                <p className="mt-1 font-mono text-base font-semibold text-slate-900">
+                  {Math.round(sig.value)}%
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {skill.history.length > 0 && (
+            <div className="mt-4 border-t border-slate-100 pt-3">
+              <p className="text-xs font-medium text-slate-700">Latest Evaluation Note</p>
+              <p className="mt-1 text-xs text-slate-600">{skill.history[0].reason}</p>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Recent Projects */}
       <section className="rounded-lg border border-slate-200 bg-white p-5">
         <div className="flex items-center justify-between border-b border-slate-100 pb-3">

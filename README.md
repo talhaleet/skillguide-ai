@@ -9,7 +9,7 @@ _HCI Semester Project (Reference: Project 23)_
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI%20%2B%20Python%203.12-0f172a?style=flat-square&logo=fastapi&logoColor=white)](./backend)
 [![Neon PostgreSQL](https://img.shields.io/badge/Database-Neon%20PostgreSQL-065f46?style=flat-square&logo=postgresql&logoColor=white)](https://neon.tech)
 [![WCAG 2.2 AA](https://img.shields.io/badge/Accessibility-WCAG%202.2%20AA-1d4ed8?style=flat-square)](#hci--ux-design-principles)
-[![Status](https://img.shields.io/badge/Phase-4%20Core%20App%20Complete-15803d?style=flat-square)](./PROJECT_STATUS.md)
+[![Status](https://img.shields.io/badge/Phase-5%20Adaptive%20Intelligence%20Complete-15803d?style=flat-square)](./PROJECT_STATUS.md)
 
 [Overview](#-overview) · [Architecture](#-system-architecture) · [Core Modules](#-core-modules) · [Quick Start](#-quick-start) · [HCI Lifecycle](#-hci--ux-design-principles) · [Roadmap](#-development-roadmap) · [Project Status](./PROJECT_STATUS.md)
 
