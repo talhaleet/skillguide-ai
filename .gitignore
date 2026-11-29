@@ -46,6 +46,7 @@ yarn-error.log*
 pnpm-debug.log*
 .vite/
 .vercel/
+*.tsbuildinfo
 
 # Databases & Local Data
 *.db
