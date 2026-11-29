@@ -1,3 +1,11 @@
+import sys
+from pathlib import Path
+
+# Support running either `uvicorn app.main:app` from backend/ or `uvicorn main:app` from inside app/ (e.g. Faable)
+_PROJECT_PARENT = str(Path(__file__).resolve().parent.parent)
+if _PROJECT_PARENT not in sys.path:
+    sys.path.insert(0, _PROJECT_PARENT)
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
