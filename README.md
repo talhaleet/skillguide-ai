@@ -29,6 +29,7 @@ skillguide-ai/
 ## Quick Start
 
 ### 1. Backend (`backend/`)
+
 ```powershell
 cd backend
 python -m venv .venv
@@ -38,15 +39,18 @@ copy .env.example .env   # Configure Neon DATABASE_URL and SECRET_KEY
 alembic upgrade head
 fastapi dev app/main.py
 ```
+
 - API Health: `http://127.0.0.1:8000/health`
 - Swagger UI: `http://127.0.0.1:8000/docs`
 - Run Tests: `pytest -v` (`11/11` passing)
 
 ### 2. Frontend (`frontend/`)
+
 ```powershell
 cd frontend
 npm install
 npm run dev
 ```
+
 - Local App: `http://localhost:5173`
 - Production Build: `npm run build`
