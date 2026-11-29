@@ -1,19 +1,19 @@
 # SkillGuide AI — Project Status
 
 > **Last Updated:** 2026-11-29  
-> **Current Phase:** Phase 6 — Analytics & Feedback (**Completed** — Ready for Phase 7 Testing & HCI Evaluation)  
+> **Current Phase:** Phase 7 — Testing & HCI Evaluation (**Completed** — Ready for Phase 8 Deployment & Phase 9 Final Docs)  
 > **Jira Project:** [SCRUM Project](https://pucit-team-hci-project.atlassian.net/jira/software/projects/SCRUM/summary)
 
 ---
 
 ## 1. Current Phase
 
-**Phase 6 — Analytics & Feedback (Completed)**
+**Phase 7 — Testing & HCI Evaluation (Completed)**
 
-- Applied Neon PostgreSQL Alembic migration `0004_feedback_table (head)` (`feedback` table with rating, category, comment, and deterministic 10-item SUS score).
-- Implemented **Module H (User & Admin Analytics Dashboards)** backed 100% by real Neon PostgreSQL aggregates (`GET /api/v1/analytics/me`, `GET /api/v1/analytics/admin` with strict RBAC, `POST /api/v1/feedback`, `GET /api/v1/feedback/me`).
-- Built tabbed **Analytics & Feedback** UI with **Recharts** visualizations (skill progression line chart, feature usage & cohort bar charts, earned milestones, and interactive 10-statement SUS survey).
-- Verified backend (`10/10` pytest passing) and frontend (`tsc -b && vite build` clean, 0 errors).
+- Added full end-to-end onboarding lifecycle test (`backend/tests/test_e2e_onboarding_flow.py`).
+- All **11/11** backend & E2E tests pass (`pytest -v`), and frontend builds cleanly (`tsc -b && vite build`, 0 errors).
+- Created WCAG 2.2 AA audit & automated testing report (`docs/testing/TEST_AND_ACCESSIBILITY_REPORT.md`).
+- Created 10–15 participant Usability Test Plan (`docs/evaluation/01_USABILITY_TEST_PLAN.md`) and zero-fabrication Usability Evaluation Results template (`docs/evaluation/02_USABILITY_EVALUATION_RESULTS.md`).
 
 ---
 
