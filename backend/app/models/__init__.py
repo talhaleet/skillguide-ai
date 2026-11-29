@@ -1,4 +1,4 @@
-from app.models.intelligence import AIExplanation, SystemSetting
+from app.models.intelligence import AIExplanation, Feedback, SystemSetting
 from app.models.onboarding import (
     Assessment,
     AssessmentAnswer,
@@ -33,5 +33,6 @@ __all__ = [
     "TutorialProgress",
     "ContactMessage",
     "AIExplanation",
+    "Feedback",
     "SystemSetting",
 ]

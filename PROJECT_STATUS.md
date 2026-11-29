@@ -1,20 +1,19 @@
 # SkillGuide AI — Project Status
 
 > **Last Updated:** 2026-11-29  
-> **Current Phase:** Phase 5 — Adaptive Intelligence (**Completed** — Ready for Phase 6 Analytics)  
+> **Current Phase:** Phase 6 — Analytics & Feedback (**Completed** — Ready for Phase 7 Testing & HCI Evaluation)  
 > **Jira Project:** [SCRUM Project](https://pucit-team-hci-project.atlassian.net/jira/software/projects/SCRUM/summary)
 
 ---
 
 ## 1. Current Phase
 
-**Phase 5 — Adaptive Intelligence (Completed)**
+**Phase 6 — Analytics & Feedback (Completed)**
 
-- Applied Neon PostgreSQL Alembic migration `0003_adaptive_intelligence (head)` (`ai_explanations`, `system_settings`).
-- Implemented **Module E (Dynamic Deterministic Skill Engine)** with configurable weights (`35/25/15/10/15`), minimum 5-sample guardrail, 3-point hysteresis buffer, `skill_history` logging, automatic notifications, and dashboard signal transparency.
-- Implemented **Module G (Modular AI Explanation Generator)** supporting Groq (verified live), Google Gemini, and Ollama with strict Pydantic JSON validation and automatic deterministic fallback (`POST /api/v1/ai/explain`).
-- Upgraded the contextual side panel with **"Ask SkillGuide"**, **"Explain Page"**, provider badges, and dismissible skill-level transition banners.
-- Verified backend (`8/8` pytest passing) and frontend (`tsc -b && vite build` clean, 0 errors).
+- Applied Neon PostgreSQL Alembic migration `0004_feedback_table (head)` (`feedback` table with rating, category, comment, and deterministic 10-item SUS score).
+- Implemented **Module H (User & Admin Analytics Dashboards)** backed 100% by real Neon PostgreSQL aggregates (`GET /api/v1/analytics/me`, `GET /api/v1/analytics/admin` with strict RBAC, `POST /api/v1/feedback`, `GET /api/v1/feedback/me`).
+- Built tabbed **Analytics & Feedback** UI with **Recharts** visualizations (skill progression line chart, feature usage & cohort bar charts, earned milestones, and interactive 10-statement SUS survey).
+- Verified backend (`10/10` pytest passing) and frontend (`tsc -b && vite build` clean, 0 errors).
 
 ---
 

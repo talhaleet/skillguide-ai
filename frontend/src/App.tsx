@@ -18,8 +18,8 @@ import { ProjectsPage } from "./pages/ProjectsPage";
 import { TasksPage } from "./pages/TasksPage";
 import { TeamPage } from "./pages/TeamPage";
 import { NotificationsPage } from "./pages/NotificationsPage";
+import { AnalyticsPage } from "./pages/AnalyticsPage";
 import { SettingsPage } from "./pages/SettingsPage";
-import { SectionPlaceholderPage } from "./pages/SectionPlaceholderPage";
 
 export function App() {
   return (
@@ -50,16 +50,7 @@ export function App() {
               <Route path="/tasks" element={<TasksPage />} />
               <Route path="/team" element={<TeamPage />} />
               <Route path="/notifications" element={<NotificationsPage />} />
-              <Route
-                path="/analytics"
-                element={
-                  <SectionPlaceholderPage
-                    title="Learning & Skill Analytics"
-                    description="User skill progression charts and Admin cohort analytics will be activated in Phase 6."
-                    phaseLabel="Phase 6 — Analytics"
-                  />
-                }
-              />
+              <Route path="/analytics" element={<AnalyticsPage />} />
               <Route path="/settings" element={<SettingsPage />} />
             </Route>
           </Route>
