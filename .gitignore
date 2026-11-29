@@ -64,6 +64,9 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 desktop.ini
+~$*.docx
+~$*.xlsx
+~$*.pptx
 
 # Logs
 logs/
