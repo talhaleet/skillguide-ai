@@ -24,7 +24,7 @@ export function TeamPage() {
         setMembers(m);
         if (p.length > 0) setSelectedProjectId(p[0].id);
       } catch (err) {
-        setErrorMsg(extractApiError(err, "Failed to load team members."));
+        setErrorMsg(extractApiError(err, "Failed to load team."));
       } finally {
         setLoading(false);
       }
@@ -35,7 +35,7 @@ export function TeamPage() {
   async function handleAddMember(e: React.FormEvent) {
     e.preventDefault();
     if (!selectedProjectId || !displayName.trim() || !email.trim()) {
-      setErrorMsg("Select a project and enter both name and email.");
+      setErrorMsg("Select a project and enter name and email.");
       return;
     }
     setSaving(true);
@@ -56,19 +56,19 @@ export function TeamPage() {
         metadata_json: { action: "add_team_member" },
       });
     } catch (err) {
-      setErrorMsg(extractApiError(err, "Could not add team member."));
+      setErrorMsg(extractApiError(err, "Could not add member."));
     } finally {
       setSaving(false);
     }
   }
 
   async function handleRemove(member: TeamMember) {
-    if (!window.confirm(`Remove ${member.display_name} from this project?`)) return;
+    if (!window.confirm(`Remove ${member.display_name}?`)) return;
     try {
       await taskflowService.removeTeamMember(member.id);
       setMembers((prev) => prev.filter((m) => m.id !== member.id));
     } catch (err) {
-      setErrorMsg(extractApiError(err, "Could not remove team member."));
+      setErrorMsg(extractApiError(err, "Could not remove member."));
     }
   }
 
@@ -76,34 +76,35 @@ export function TeamPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div className="border-b border-slate-200 pb-4">
-        <h1 className="text-xl font-semibold text-slate-900">Team Members</h1>
-        <p className="mt-0.5 text-sm text-slate-600">
-          Add collaborators to your projects so you can assign tasks clearly.
-        </p>
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-zinc-900">Team</h1>
+        <p className="mt-0.5 text-sm text-zinc-500">Manage project collaborators.</p>
       </div>
 
       {errorMsg && (
-        <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
           {errorMsg}
         </div>
       )}
 
-      <form onSubmit={handleAddMember} className="space-y-4 rounded-lg border border-slate-200 bg-white p-5">
-        <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900">
-          <UserPlus className="h-4 w-4 text-blue-900" aria-hidden="true" />
-          Add Collaborator
+      <form
+        onSubmit={handleAddMember}
+        className="space-y-4 rounded-2xl border border-stone-200/80 bg-white p-5 shadow-xs"
+      >
+        <h2 className="flex items-center gap-2 text-sm font-semibold text-zinc-900">
+          <UserPlus className="h-4 w-4 text-teal-700" aria-hidden="true" />
+          Add Member
         </h2>
 
         {projects.length === 0 ? (
-          <p className="text-xs text-slate-500">Create a project first before adding team members.</p>
+          <p className="text-xs text-zinc-500">Create a project first to add members.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <select
               aria-label="Select project"
               value={selectedProjectId}
               onChange={(e) => setSelectedProjectId(e.target.value)}
-              className="rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm focus:border-teal-600 focus:outline-none"
             >
               {projects.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -115,22 +116,22 @@ export function TeamPage() {
               type="text"
               value={displayName}
               onChange={(e) => setDisplayName(e.target.value)}
-              placeholder="Full name"
-              className="rounded-md border border-slate-300 px-3 py-2 text-sm"
+              placeholder="Member name"
+              className="rounded-xl border border-stone-300 px-3 py-2 text-sm placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none"
             />
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="teammate@university.edu"
-              className="rounded-md border border-slate-300 px-3 py-2 text-sm"
+              placeholder="member@example.com"
+              className="rounded-xl border border-stone-300 px-3 py-2 text-sm placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none"
             />
             <div className="flex gap-2">
               <select
-                aria-label="Member role"
+                aria-label="Role"
                 value={role}
                 onChange={(e) => setRole(e.target.value as "owner" | "member" | "viewer")}
-                className="flex-1 rounded-md border border-slate-300 bg-white px-2 py-2 text-sm"
+                className="flex-1 rounded-xl border border-stone-300 bg-white px-2.5 py-2 text-sm focus:border-teal-600 focus:outline-none"
               >
                 <option value="member">Member</option>
                 <option value="owner">Owner</option>
@@ -139,7 +140,7 @@ export function TeamPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="rounded-md bg-blue-900 px-4 py-2 text-xs font-medium text-white hover:bg-blue-800 disabled:opacity-60"
+                className="rounded-xl bg-teal-700 px-4 py-2 text-xs font-medium text-white hover:bg-teal-800 disabled:opacity-60"
               >
                 {saving ? "..." : "Add"}
               </button>
@@ -148,30 +149,30 @@ export function TeamPage() {
         )}
       </form>
 
-      <div className="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-stone-200/80 bg-white shadow-xs">
         {loading ? (
-          <p className="p-6 text-sm text-slate-500">Loading team members...</p>
+          <p className="p-6 text-sm text-zinc-500">Loading...</p>
         ) : members.length === 0 ? (
-          <p className="p-8 text-center text-sm text-slate-500">No team members yet.</p>
+          <p className="p-10 text-center text-sm text-zinc-500">No team members yet.</p>
         ) : (
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[540px] text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
-                <th className="px-4 py-3 font-semibold">Name</th>
-                <th className="px-4 py-3 font-semibold">Email</th>
-                <th className="px-4 py-3 font-semibold">Project</th>
-                <th className="px-4 py-3 font-semibold">Role</th>
-                <th className="px-4 py-3 text-right font-semibold">Remove</th>
+              <tr className="border-b border-stone-200/80 bg-stone-50/70 text-xs font-medium text-zinc-500">
+                <th className="px-4 py-3">Name</th>
+                <th className="px-4 py-3">Email</th>
+                <th className="px-4 py-3">Project</th>
+                <th className="px-4 py-3">Role</th>
+                <th className="px-4 py-3 text-right">Remove</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-stone-100">
               {members.map((m) => (
-                <tr key={m.id}>
-                  <td className="px-4 py-3 font-medium text-slate-900">{m.display_name}</td>
-                  <td className="px-4 py-3 text-xs text-slate-600">{m.email}</td>
-                  <td className="px-4 py-3 text-xs text-slate-700">{projectNameById[m.project_id] ?? "—"}</td>
+                <tr key={m.id} className="hover:bg-stone-50/60">
+                  <td className="px-4 py-3 font-medium text-zinc-900">{m.display_name}</td>
+                  <td className="px-4 py-3 text-xs text-zinc-600">{m.email}</td>
+                  <td className="px-4 py-3 text-xs text-zinc-700">{projectNameById[m.project_id] ?? "—"}</td>
                   <td className="px-4 py-3">
-                    <span className="rounded bg-slate-100 px-2 py-0.5 text-xs capitalize text-slate-700">
+                    <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs capitalize text-zinc-700">
                       {m.member_role}
                     </span>
                   </td>
@@ -179,7 +180,7 @@ export function TeamPage() {
                     <button
                       type="button"
                       onClick={() => void handleRemove(m)}
-                      className="rounded p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                      className="rounded-lg p-1.5 text-zinc-400 hover:bg-red-50 hover:text-red-600"
                       aria-label={`Remove ${m.display_name}`}
                     >
                       <Trash2 className="h-4 w-4" />

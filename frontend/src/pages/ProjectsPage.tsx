@@ -85,12 +85,12 @@ export function ProjectsPage() {
         metadata_json: { action: "update_project_status", status },
       });
     } catch (err) {
-      setErrorMsg(extractApiError(err, "Failed to update project status."));
+      setErrorMsg(extractApiError(err, "Failed to update status."));
     }
   }
 
   async function handleDelete(project: Project) {
-    if (!window.confirm(`Delete project "${project.name}" and all of its tasks?`)) return;
+    if (!window.confirm(`Delete "${project.name}" and all its tasks?`)) return;
     try {
       await taskflowService.deleteProject(project.id);
       setProjects((prev) => prev.filter((p) => p.id !== project.id));
@@ -101,17 +101,15 @@ export function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900">Projects</h1>
-          <p className="mt-0.5 text-sm text-slate-600">
-            Organize tasks, assign collaborators, and monitor completion progress.
-          </p>
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-900">Projects</h1>
+          <p className="mt-0.5 text-sm text-zinc-500">Organize work and track progress.</p>
         </div>
         <button
           type="button"
           onClick={() => setShowForm((s) => !s)}
-          className="inline-flex items-center gap-1.5 rounded-md bg-blue-900 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-800"
         >
           <FolderPlus className="h-4 w-4" aria-hidden="true" />
           {showForm ? "Cancel" : "New Project"}
@@ -119,7 +117,7 @@ export function ProjectsPage() {
       </div>
 
       {errorMsg && (
-        <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
           {errorMsg}
         </div>
       )}
@@ -127,50 +125,49 @@ export function ProjectsPage() {
       {showForm && (
         <form
           onSubmit={handleSubmit(onCreate)}
-          className="space-y-4 rounded-lg border border-slate-200 bg-white p-5"
+          className="space-y-4 rounded-2xl border border-stone-200/80 bg-white p-5 shadow-xs"
           noValidate
         >
-          <h2 className="text-sm font-semibold text-slate-900">Create a New Project</h2>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="sm:col-span-2">
-              <label htmlFor="proj-name" className="block text-xs font-medium text-slate-700">
-                Project Name
+              <label htmlFor="proj-name" className="block text-xs font-medium text-zinc-700">
+                Name
               </label>
               <input
                 id="proj-name"
                 type="text"
                 {...register("name")}
-                className="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
-                placeholder="Website Redesign"
+                className="mt-1 block w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none"
+                placeholder="Project name"
               />
               {errors.name && <p className="mt-1 text-xs text-red-600">{errors.name.message}</p>}
             </div>
 
             <div>
-              <label htmlFor="proj-key" className="block text-xs font-medium text-slate-700">
-                Short Key
+              <label htmlFor="proj-key" className="block text-xs font-medium text-zinc-700">
+                Key
               </label>
               <input
                 id="proj-key"
                 type="text"
                 {...register("key")}
-                className="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 font-mono text-sm uppercase focus:border-blue-600 focus:outline-none"
-                placeholder="WEB"
+                className="mt-1 block w-full rounded-xl border border-stone-300 px-3.5 py-2 font-mono text-sm uppercase placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none"
+                placeholder="PRJ"
               />
               {errors.key && <p className="mt-1 text-xs text-red-600">{errors.key.message}</p>}
             </div>
           </div>
 
           <div>
-            <label htmlFor="proj-desc" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="proj-desc" className="block text-xs font-medium text-zinc-700">
               Description
             </label>
             <textarea
               id="proj-desc"
               rows={2}
               {...register("description")}
-              className="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none"
-              placeholder="Summarize the goal of this project..."
+              className="mt-1 block w-full rounded-xl border border-stone-300 px-3.5 py-2 text-sm placeholder:text-zinc-400 focus:border-teal-600 focus:outline-none"
+              placeholder="Short description (optional)"
             />
           </div>
 
@@ -178,41 +175,42 @@ export function ProjectsPage() {
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="rounded-md border border-slate-300 px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-stone-300 px-3.5 py-2 text-xs font-medium text-zinc-700 hover:bg-stone-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="rounded-md bg-blue-900 px-4 py-2 text-xs font-medium text-white hover:bg-blue-800 disabled:opacity-60"
+              className="rounded-xl bg-teal-700 px-4 py-2 text-xs font-medium text-white hover:bg-teal-800 disabled:opacity-60"
             >
-              {isSubmitting ? "Creating..." : "Create Project"}
+              {isSubmitting ? "Creating..." : "Create"}
             </button>
           </div>
         </form>
       )}
 
       {loading ? (
-        <p className="text-sm text-slate-500">Loading projects...</p>
+        <p className="text-sm text-zinc-500">Loading...</p>
       ) : projects.length === 0 ? (
-        <div className="rounded-lg border border-slate-200 bg-white p-10 text-center">
-          <p className="text-sm font-semibold text-slate-900">No projects yet</p>
-          <p className="mt-1 text-xs text-slate-500">
-            Click &ldquo;New Project&rdquo; above to create your first project in TaskFlow.
-          </p>
+        <div className="rounded-2xl border border-stone-200/80 bg-white p-10 text-center shadow-xs">
+          <p className="text-sm font-semibold text-zinc-900">No projects yet</p>
+          <p className="mt-1 text-xs text-zinc-500">Click New Project to create one.</p>
         </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-2">
           {projects.map((p) => (
-            <article key={p.id} className="flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-5">
+            <article
+              key={p.id}
+              className="flex flex-col justify-between rounded-2xl border border-stone-200/80 bg-white p-5 shadow-xs"
+            >
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-slate-700">
+                  <div className="min-w-0">
+                    <span className="rounded-md bg-stone-100 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-zinc-700">
                       {p.key}
                     </span>
-                    <h2 className="mt-1.5 text-base font-semibold text-slate-900">{p.name}</h2>
+                    <h2 className="mt-1.5 truncate text-base font-semibold text-zinc-900">{p.name}</h2>
                   </div>
 
                   <div className="flex items-center gap-1.5">
@@ -222,7 +220,7 @@ export function ProjectsPage() {
                       onChange={(e) =>
                         void handleStatusChange(p, e.target.value as "active" | "completed" | "archived")
                       }
-                      className="rounded border border-slate-200 bg-slate-50 px-2 py-1 text-xs capitalize text-slate-700"
+                      className="rounded-lg border border-stone-200 bg-stone-50 px-2 py-1 text-xs capitalize text-zinc-700"
                     >
                       <option value="active">Active</option>
                       <option value="completed">Completed</option>
@@ -231,7 +229,7 @@ export function ProjectsPage() {
                     <button
                       type="button"
                       onClick={() => void handleDelete(p)}
-                      className="rounded p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                      className="rounded-lg p-1.5 text-zinc-400 hover:bg-red-50 hover:text-red-600"
                       aria-label={`Delete ${p.name}`}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -239,24 +237,24 @@ export function ProjectsPage() {
                   </div>
                 </div>
 
-                {p.description && <p className="mt-2 text-xs leading-relaxed text-slate-600">{p.description}</p>}
+                {p.description && <p className="mt-2 text-xs leading-relaxed text-zinc-600">{p.description}</p>}
               </div>
 
-              <div className="mt-5 space-y-2 border-t border-slate-100 pt-3">
-                <div className="flex items-center justify-between text-xs text-slate-600">
+              <div className="mt-5 space-y-2 border-t border-stone-100 pt-3">
+                <div className="flex items-center justify-between text-xs text-zinc-600">
                   <span>
-                    {p.completed_tasks} of {p.total_tasks} tasks done
+                    {p.completed_tasks}/{p.total_tasks} tasks
                   </span>
-                  <span className="font-mono font-medium text-slate-900">{p.progress_percent}%</span>
+                  <span className="font-mono font-medium text-zinc-900">{p.progress_percent}%</span>
                 </div>
-                <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div className="h-full bg-blue-700 transition-all" style={{ width: `${p.progress_percent}%` }} />
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
+                  <div className="h-full rounded-full bg-teal-600 transition-all" style={{ width: `${p.progress_percent}%` }} />
                 </div>
                 <div className="flex items-center justify-between pt-1 text-xs">
-                  <span className="inline-flex items-center gap-1 text-slate-500">
-                    <Users className="h-3.5 w-3.5" aria-hidden="true" /> {p.member_count} member(s)
+                  <span className="inline-flex items-center gap-1 text-zinc-500">
+                    <Users className="h-3.5 w-3.5" aria-hidden="true" /> {p.member_count}
                   </span>
-                  <Link to={`/tasks?project=${p.id}`} className="font-medium text-blue-700 hover:underline">
+                  <Link to={`/tasks?project=${p.id}`} className="font-medium text-teal-700 hover:underline">
                     View tasks →
                   </Link>
                 </div>

@@ -43,6 +43,8 @@ function routeToFeatureKey(pathname: string): string {
   if (pathname.startsWith("/team")) return "team";
   if (pathname.startsWith("/settings")) return "settings";
   if (pathname.startsWith("/assessment")) return "assessment";
+  if (pathname.startsWith("/analytics")) return "analytics";
+  if (pathname.startsWith("/notifications")) return "notifications";
   return "dashboard";
 }
 
@@ -56,7 +58,6 @@ export function WorkspaceLayout() {
   const [tutorials, setTutorials] = useState<TutorialItem[]>([]);
   const [activeStepIdx, setActiveStepIdx] = useState(0);
 
-  // AI / Fallback contextual help state
   const [question, setQuestion] = useState("");
   const [aiLoading, setAiLoading] = useState(false);
   const [aiResult, setAiResult] = useState<AIExplainResponse | null>(null);
@@ -132,26 +133,35 @@ export function WorkspaceLayout() {
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen bg-stone-50 text-zinc-900">
+      {/* Mobile Sidebar Backdrop */}
+      {mobileNavOpen && (
+        <div
+          className="fixed inset-0 z-20 bg-zinc-900/30 backdrop-blur-[1px] lg:hidden"
+          onClick={() => setMobileNavOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
       {/* Left Sidebar */}
       <aside
         aria-label="Workspace navigation"
-        className={`fixed inset-y-0 left-0 z-30 flex w-60 flex-col border-r border-slate-200 bg-white transition-transform lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 flex w-60 flex-col border-r border-stone-200/80 bg-white transition-transform duration-200 lg:static lg:translate-x-0 ${
           mobileNavOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <div className="flex h-14 items-center justify-between border-b border-slate-200 px-4">
-          <Link to="/" className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-md bg-blue-900 text-white">
+        <div className="flex h-15 items-center justify-between border-b border-stone-200/80 px-4">
+          <Link to="/dashboard" className="flex items-center gap-2.5">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-700 text-white">
               <Compass className="h-4 w-4" aria-hidden="true" />
             </div>
-            <span className="text-sm font-semibold text-slate-900">TaskFlow</span>
+            <span className="text-sm font-bold tracking-tight text-zinc-900">TaskFlow</span>
           </Link>
           <button
             type="button"
             onClick={() => setMobileNavOpen(false)}
-            className="rounded p-1 text-slate-500 hover:bg-slate-100 lg:hidden"
-            aria-label="Close navigation menu"
+            className="rounded-lg p-1.5 text-zinc-500 hover:bg-stone-100 lg:hidden"
+            aria-label="Close menu"
           >
             <X className="h-4 w-4" />
           </button>
@@ -164,10 +174,10 @@ export function WorkspaceLayout() {
               to={to}
               onClick={() => setMobileNavOpen(false)}
               className={({ isActive }) =>
-                `flex items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                `flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-blue-50 text-blue-900"
-                    : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                    ? "bg-teal-50 text-teal-800"
+                    : "text-zinc-600 hover:bg-stone-100 hover:text-zinc-900"
                 }`
               }
             >
@@ -177,20 +187,20 @@ export function WorkspaceLayout() {
           ))}
         </nav>
 
-        <div className="border-t border-slate-200 p-3">
-          <div className="mb-2 rounded-md bg-slate-50 px-3 py-2">
-            <div className="flex items-center justify-between gap-2">
-              <p className="truncate text-xs font-semibold text-slate-900">{user?.profile.full_name}</p>
-              <span className="rounded bg-blue-100 px-1.5 py-0.5 text-[10px] font-semibold capitalize text-blue-900">
-                {skill?.current_level ?? "beginner"}
-              </span>
+        <div className="border-t border-stone-200/80 p-3">
+          <div className="mb-2 flex items-center justify-between gap-2 rounded-lg bg-stone-50 px-3 py-2">
+            <div className="min-w-0">
+              <p className="truncate text-xs font-semibold text-zinc-900">{user?.profile.full_name}</p>
+              <p className="truncate text-[11px] text-zinc-500">{user?.email}</p>
             </div>
-            <p className="truncate text-xs text-slate-500">{user?.email}</p>
+            <span className="shrink-0 rounded-full bg-teal-100 px-2 py-0.5 text-[10px] font-semibold capitalize text-teal-800">
+              {skill?.current_level ?? "beginner"}
+            </span>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-zinc-600 transition-colors hover:bg-stone-100 hover:text-zinc-900"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
             Sign out
@@ -200,18 +210,18 @@ export function WorkspaceLayout() {
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-14 items-center justify-between border-b border-slate-200 bg-white px-4 lg:px-6">
+        <header className="sticky top-0 z-10 flex h-15 items-center justify-between border-b border-stone-200/80 bg-white/90 px-4 backdrop-blur-md lg:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
-              className="rounded-md p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden"
-              aria-label="Open navigation menu"
+              className="rounded-lg p-1.5 text-zinc-600 hover:bg-stone-100 lg:hidden"
+              aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              SkillGuide AI · {featureKey}
+            <span className="text-xs font-semibold capitalize tracking-wide text-zinc-500">
+              {featureKey}
             </span>
           </div>
 
@@ -219,17 +229,21 @@ export function WorkspaceLayout() {
             <button
               type="button"
               onClick={() => void handleAskExplanation("")}
-              className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-stone-50"
             >
-              <HelpCircle className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
-              Explain Page
+              <HelpCircle className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+              <span className="hidden sm:inline">Explain</span>
             </button>
             <button
               type="button"
               onClick={() => setAssistantOpen((prev) => !prev)}
-              className="rounded-md bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200"
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
+                assistantOpen
+                  ? "bg-teal-50 text-teal-800 hover:bg-teal-100"
+                  : "bg-stone-100 text-zinc-700 hover:bg-stone-200"
+              }`}
             >
-              {assistantOpen ? "Hide Guide" : "Show Guide"}
+              {assistantOpen ? "Hide Guide" : "Guide"}
             </button>
           </div>
         </header>
@@ -237,16 +251,16 @@ export function WorkspaceLayout() {
         {showTransitionBanner && latestTransition && (
           <div
             role="status"
-            className="flex items-center justify-between gap-3 border-b border-green-200 bg-green-50 px-4 py-2.5 text-xs text-green-900 lg:px-6"
+            className="flex items-center justify-between gap-3 border-b border-teal-200 bg-teal-50 px-4 py-2 text-xs text-teal-900 lg:px-6"
           >
             <span>
-              <strong>Skill level updated:</strong> {latestTransition.reason}
+              <strong>Level updated:</strong> {latestTransition.reason}
             </span>
             <button
               type="button"
               onClick={() => setDismissedBannerId(latestTransition.id)}
-              className="rounded p-1 text-green-800 hover:bg-green-100"
-              aria-label="Dismiss skill update notice"
+              className="rounded p-1 text-teal-800 hover:bg-teal-100"
+              aria-label="Dismiss notice"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -254,200 +268,190 @@ export function WorkspaceLayout() {
         )}
 
         <div className="flex min-h-0 flex-1">
-          <main className="min-w-0 flex-1 p-4 lg:p-6">
+          <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">
             <Outlet />
           </main>
 
-          {/* Contextual Adaptive Onboarding Side Panel */}
+          {/* Contextual Guide Panel — docked on xl+, slide-over on smaller screens */}
           {assistantOpen && (
-            <aside
-              aria-label="SkillGuide AI Onboarding Assistant"
-              className="hidden w-80 shrink-0 flex-col border-l border-slate-200 bg-white p-4 xl:flex"
-            >
-              <div className="flex items-center justify-between border-b border-slate-200 pb-3">
-                <div>
-                  <h2 className="text-sm font-semibold text-slate-900">SkillGuide Assistant</h2>
-                  <p className="text-xs capitalize text-slate-500">
-                    {skill?.current_level ?? "beginner"} · Score {Math.round(skill?.composite_score ?? 0)}/100
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAssistantOpen(false);
-                    if (activeTutorial) void updateTutorial("dismissed", activeStepIdx + 1);
-                  }}
-                  className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
-                  aria-label="Dismiss assistant panel"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              {/* Contextual Tutorial Walkthrough */}
-              <div className="mt-4 flex-1 space-y-4 overflow-y-auto">
-                {activeTutorial ? (
-                  <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h3 className="text-xs font-semibold text-slate-900">{activeTutorial.title}</h3>
-                        <p className="mt-0.5 text-[11px] text-slate-500">{activeTutorial.description}</p>
-                      </div>
-                      {activeTutorial.status === "completed" && (
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-green-700" aria-label="Completed" />
-                      )}
-                    </div>
-
-                    {activeTutorial.status === "completed" || activeTutorial.status === "skipped" ? (
-                      <div className="rounded-md border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
-                        <p className="font-medium text-slate-900">
-                          {activeTutorial.status === "completed" ? "Guide completed" : "Guide skipped"}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setActiveStepIdx(0);
-                            void updateTutorial("in_progress", 1);
-                          }}
-                          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline"
-                        >
-                          <RotateCcw className="h-3 w-3" /> Show again
-                        </button>
-                      </div>
-                    ) : (
-                      activeStep && (
-                        <div className="rounded-md border border-slate-200 bg-slate-50 p-3.5">
-                          <div className="flex items-center justify-between text-[11px] font-medium text-slate-500">
-                            <span>
-                              Step {activeStepIdx + 1} of {activeTutorial.steps.length}
-                            </span>
-                            <span className="capitalize">{activeTutorial.format}</span>
-                          </div>
-                          <p className="mt-2 text-xs font-semibold text-slate-900">{activeStep.title}</p>
-                          <p className="mt-1 text-xs leading-relaxed text-slate-600">{activeStep.explanation}</p>
-                          {activeStep.expected_action && (
-                            <p className="mt-2 rounded border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-blue-900">
-                              Try: {activeStep.expected_action}
-                            </p>
-                          )}
-
-                          <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-200 pt-2">
-                            <button
-                              type="button"
-                              disabled={activeStepIdx === 0}
-                              onClick={() => setActiveStepIdx((i) => Math.max(0, i - 1))}
-                              className="inline-flex items-center gap-1 rounded border border-slate-300 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 disabled:opacity-40"
-                            >
-                              <ChevronLeft className="h-3 w-3" /> Prev
-                            </button>
-
-                            {activeStepIdx < activeTutorial.steps.length - 1 ? (
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const next = activeStepIdx + 1;
-                                  setActiveStepIdx(next);
-                                  void updateTutorial("in_progress", next + 1);
-                                }}
-                                className="inline-flex items-center gap-1 rounded bg-blue-900 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-blue-800"
-                              >
-                                Next <ChevronRight className="h-3 w-3" />
-                              </button>
-                            ) : (
-                              <button
-                                type="button"
-                                onClick={() => void updateTutorial("completed", activeTutorial.steps.length)}
-                                className="inline-flex items-center gap-1 rounded bg-green-700 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-green-800"
-                              >
-                                <CheckCircle2 className="h-3 w-3" /> Complete
-                              </button>
-                            )}
-                          </div>
-
-                          <div className="mt-2 flex justify-end">
-                            <button
-                              type="button"
-                              onClick={() => void updateTutorial("skipped", activeStepIdx + 1)}
-                              className="inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-slate-800"
-                            >
-                              <SkipForward className="h-3 w-3" /> Skip guide
-                            </button>
-                          </div>
-                        </div>
-                      )
-                    )}
-                  </div>
-                ) : (
-                  <p className="text-xs text-slate-500">No walkthrough configured for this page.</p>
-                )}
-
-                {/* AI / Deterministic Contextual Explanation Result */}
-                {aiLoading && (
-                  <div className="rounded-md border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600" role="status">
-                    Generating tailored explanation...
-                  </div>
-                )}
-
-                {aiResult && !aiLoading && (
-                  <div className="rounded-md border border-blue-200 bg-blue-50/70 p-3.5 text-xs">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 font-semibold text-blue-950">
-                        <Sparkles className="h-3.5 w-3.5 text-blue-700" aria-hidden="true" />
-                        {aiResult.explanation.headline}
-                      </span>
-                      <span className="shrink-0 rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-600 border border-blue-100">
-                        {aiResult.fallback_used ? "Built-in" : `AI · ${aiResult.provider}`}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 leading-relaxed text-slate-700">{aiResult.explanation.summary}</p>
-                    <ol className="mt-2 list-decimal space-y-1 pl-4 text-slate-700">
-                      {aiResult.explanation.steps.map((s) => (
-                        <li key={s}>{s}</li>
-                      ))}
-                    </ol>
-                    <p className="mt-2 border-t border-blue-200/70 pt-2 text-[11px] text-blue-900">
-                      <strong>Tip:</strong> {aiResult.explanation.pro_tip}
-                    </p>
-                    {aiResult.explanation.shortcut && (
-                      <p className="mt-1 font-mono text-[11px] text-slate-600">
-                        Shortcut: {aiResult.explanation.shortcut}
-                      </p>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              {/* Manual Ask Form */}
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  void handleAskExplanation();
-                }}
-                className="mt-3 border-t border-slate-200 pt-3"
+            <>
+              <div
+                className="fixed inset-0 z-20 bg-zinc-900/20 xl:hidden"
+                onClick={() => setAssistantOpen(false)}
+                aria-hidden="true"
+              />
+              <aside
+                aria-label="SkillGuide Assistant"
+                className="fixed inset-y-0 right-0 z-30 flex w-80 max-w-[90vw] shrink-0 flex-col border-l border-stone-200/80 bg-white p-4 shadow-lg xl:static xl:z-auto xl:shadow-none"
               >
-                <label htmlFor="ask-guide" className="block text-[11px] font-medium text-slate-600">
-                  Ask about this page
-                </label>
-                <div className="mt-1.5 flex gap-1.5">
-                  <input
-                    id="ask-guide"
-                    type="text"
-                    value={question}
-                    onChange={(e) => setQuestion(e.target.value)}
-                    placeholder={`Ask about ${featureKey}...`}
-                    className="min-w-0 flex-1 rounded-md border border-slate-300 px-2.5 py-1.5 text-xs focus:border-blue-600 focus:outline-none"
-                  />
+                <div className="flex items-center justify-between border-b border-stone-200/80 pb-3">
+                  <div>
+                    <h2 className="text-sm font-semibold text-zinc-900">Quick Guide</h2>
+                    <p className="text-xs capitalize text-zinc-500">
+                      {skill?.current_level ?? "beginner"} · {Math.round(skill?.composite_score ?? 0)}/100
+                    </p>
+                  </div>
                   <button
-                    type="submit"
-                    disabled={aiLoading}
-                    aria-label="Ask SkillGuide"
-                    className="rounded-md bg-blue-900 px-2.5 py-1.5 text-white hover:bg-blue-800 disabled:opacity-50"
+                    type="button"
+                    onClick={() => {
+                      setAssistantOpen(false);
+                      if (activeTutorial) void updateTutorial("dismissed", activeStepIdx + 1);
+                    }}
+                    className="rounded-lg p-1 text-zinc-400 hover:bg-stone-100 hover:text-zinc-600"
+                    aria-label="Close guide"
                   >
-                    <Send className="h-3.5 w-3.5" />
+                    <X className="h-4 w-4" />
                   </button>
                 </div>
-              </form>
-            </aside>
+
+                <div className="mt-4 flex-1 space-y-4 overflow-y-auto">
+                  {activeTutorial ? (
+                    <div className="space-y-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <h3 className="text-xs font-semibold text-zinc-900">{activeTutorial.title}</h3>
+                        {activeTutorial.status === "completed" && (
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-700" aria-label="Completed" />
+                        )}
+                      </div>
+
+                      {activeTutorial.status === "completed" || activeTutorial.status === "skipped" ? (
+                        <div className="rounded-xl bg-stone-50 p-3 text-xs text-zinc-600">
+                          <p className="font-medium text-zinc-900">
+                            {activeTutorial.status === "completed" ? "Guide completed" : "Guide skipped"}
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveStepIdx(0);
+                              void updateTutorial("in_progress", 1);
+                            }}
+                            className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:underline"
+                          >
+                            <RotateCcw className="h-3 w-3" /> Restart
+                          </button>
+                        </div>
+                      ) : (
+                        activeStep && (
+                          <div className="rounded-xl bg-stone-50 p-3.5">
+                            <p className="text-[11px] font-medium text-zinc-500">
+                              Step {activeStepIdx + 1} of {activeTutorial.steps.length}
+                            </p>
+                            <p className="mt-1.5 text-xs font-semibold text-zinc-900">{activeStep.title}</p>
+                            <p className="mt-1 text-xs leading-relaxed text-zinc-600">{activeStep.explanation}</p>
+                            {activeStep.expected_action && (
+                              <p className="mt-2.5 rounded-lg bg-white px-2.5 py-1.5 text-[11px] font-medium text-teal-800">
+                                Try: {activeStep.expected_action}
+                              </p>
+                            )}
+
+                            <div className="mt-3 flex items-center justify-between gap-2 border-t border-stone-200/80 pt-2.5">
+                              <button
+                                type="button"
+                                disabled={activeStepIdx === 0}
+                                onClick={() => setActiveStepIdx((i) => Math.max(0, i - 1))}
+                                className="inline-flex items-center gap-1 rounded-lg border border-stone-200 bg-white px-2.5 py-1 text-[11px] font-medium text-zinc-700 disabled:opacity-40"
+                              >
+                                <ChevronLeft className="h-3 w-3" /> Prev
+                              </button>
+
+                              {activeStepIdx < activeTutorial.steps.length - 1 ? (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const next = activeStepIdx + 1;
+                                    setActiveStepIdx(next);
+                                    void updateTutorial("in_progress", next + 1);
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-teal-800"
+                                >
+                                  Next <ChevronRight className="h-3 w-3" />
+                                </button>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => void updateTutorial("completed", activeTutorial.steps.length)}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-teal-700 px-2.5 py-1 text-[11px] font-medium text-white hover:bg-teal-800"
+                                >
+                                  <CheckCircle2 className="h-3 w-3" /> Done
+                                </button>
+                              )}
+                            </div>
+
+                            <div className="mt-2 flex justify-end">
+                              <button
+                                type="button"
+                                onClick={() => void updateTutorial("skipped", activeStepIdx + 1)}
+                                className="inline-flex items-center gap-1 text-[11px] text-zinc-500 hover:text-zinc-800"
+                              >
+                                <SkipForward className="h-3 w-3" /> Skip
+                              </button>
+                            </div>
+                          </div>
+                        )
+                      )}
+                    </div>
+                  ) : (
+                    <p className="text-xs text-zinc-500">No guide for this page.</p>
+                  )}
+
+                  {aiLoading && (
+                    <div className="rounded-xl bg-stone-50 p-3 text-xs text-zinc-600" role="status">
+                      Preparing help...
+                    </div>
+                  )}
+
+                  {aiResult && !aiLoading && (
+                    <div className="rounded-xl bg-teal-50/70 p-3.5 text-xs">
+                      <span className="inline-flex items-center gap-1 font-semibold text-teal-950">
+                        <Sparkles className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+                        {aiResult.explanation.headline}
+                      </span>
+                      <p className="mt-1.5 leading-relaxed text-zinc-700">{aiResult.explanation.summary}</p>
+                      <ol className="mt-2 list-decimal space-y-1 pl-4 text-zinc-700">
+                        {aiResult.explanation.steps.map((s) => (
+                          <li key={s}>{s}</li>
+                        ))}
+                      </ol>
+                      {aiResult.explanation.pro_tip && (
+                        <p className="mt-2 border-t border-teal-200/70 pt-2 text-[11px] text-teal-900">
+                          <strong>Tip:</strong> {aiResult.explanation.pro_tip}
+                        </p>
+                      )}
+                    </div>
+                  )}
+                </div>
+
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    void handleAskExplanation();
+                  }}
+                  className="mt-3 border-t border-stone-200/80 pt-3"
+                >
+                  <label htmlFor="ask-guide" className="sr-only">
+                    Ask a question
+                  </label>
+                  <div className="flex gap-1.5">
+                    <input
+                      id="ask-guide"
+                      type="text"
+                      value={question}
+                      onChange={(e) => setQuestion(e.target.value)}
+                      placeholder="Ask a question..."
+                      className="min-w-0 flex-1 rounded-lg border border-stone-300 px-3 py-1.5 text-xs focus:border-teal-600 focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={aiLoading}
+                      aria-label="Send question"
+                      className="rounded-lg bg-teal-700 px-2.5 py-1.5 text-white hover:bg-teal-800 disabled:opacity-50"
+                    >
+                      <Send className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </form>
+              </aside>
+            </>
           )}
         </div>
       </div>
